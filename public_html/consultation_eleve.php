@@ -1,16 +1,20 @@
 <?php
-require_once 'connexion.php';
+include("connexion.php");
 
-// Page de sélection de l'élève à consulter.
-$result = mysqli_query($connect, "SELECT ideleve, nom, prenom, dateNaiss, dateInscription FROM eleves ORDER BY nom, prenom");
-echo "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Consulter un élève</title><link rel='stylesheet' href='projet.css'></head><body><main class='page'><h1>Consulter un élève</h1>";
-if (!$result) echo "<div class='alert alert-error'>Erreur : " . htmlspecialchars(mysqli_error($connect)) . "</div>";
-elseif (mysqli_num_rows($result) === 0) echo "<div class='alert alert-error'>Aucun élève enregistré.</div>";
-else {
-    echo "<form class='card' method='post' action='consulter_eleve.php'><div class='field'><label for='ideleve'>Élève</label><select id='ideleve' name='ideleve' size='6' required>";
-    while ($row = mysqli_fetch_assoc($result)) echo "<option value='" . (int)$row['ideleve'] . "'>" . htmlspecialchars($row['nom'] . ' ' . $row['prenom'] . ' - né(e) le ' . $row['dateNaiss']) . "</option>";
-    echo "</select></div><div class='actions'><button type='submit'>Afficher</button></div></form>";
+$query = "SELECT * FROM eleves ORDER BY nom";
+$result = mysqli_query($connect, $query);
+
+echo "<h1>Consulter un élève</h1>";
+echo "<form method='post' action='consulter_eleve.php'>";
+echo "<select name='ideleve' size='5'>";
+
+while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) {
+    echo "<option value='$row[0]'>$row[1] $row[2]</option>";
 }
-echo "</main></body></html>";
+
+echo "</select>";
+echo "<br><input type='submit' value='Consulter'>";
+echo "</form>";
+
 mysqli_close($connect);
 ?>

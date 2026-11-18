@@ -1,60 +1,64 @@
 <?php
-require_once 'connexion.php';
+// Date d'inscription
+date_default_timezone_set('Europe/Paris');
+$date = date("Y-m-d");
 
-// Nettoie une valeur texte avant de construire la requête.
-function cleanText($value, $max) {
-    $value = trim((string)$value);
-    return mb_substr($value, 0, $max);
-}
+// Connexion à la base
+include("connexion.php");
 
-$nom = isset($_POST['nom']) ? cleanText($_POST['nom'], 30) : '';
-$prenom = isset($_POST['prenom']) ? cleanText($_POST['prenom'], 30) : '';
-$dateNaiss = isset($_POST['dateNaiss']) ? $_POST['dateNaiss'] : '';
+// Récupération des données
+$nom = $_POST['nom'];
+$prenom = $_POST['prenom'];
+$datenais = $_POST['dateNaiss'];
 
-echo "<main class='page'>";
-echo "<h1>Récapitulatif</h1>";
-echo "<div class='card'>";
+$nom = mysqli_real_escape_string($connect, $nom);
+$prenom = mysqli_real_escape_string($connect, $prenom);
 
-if ($nom === '' || $prenom === '' || $dateNaiss === '' || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $dateNaiss)) {
-    echo "<div class='alert alert-error'>Veuillez renseigner tous les champs avec des valeurs valides.</div>";
-    echo "<div class='actions'><a class='button secondary' href='ajout_eleve.html'>Corriger</a></div>";
-    echo "</div></main>";
+// Vérification des champs
+if (empty($nom) || empty($prenom) || empty($datenais)) {
+    echo "<p>Un champ est vide.</p>";
+    echo "<input type='button' onclick=\"window.location='ajout_eleve.html'\" value='Ajouter un élève'>";
     exit;
 }
 
-echo "<p><strong>Nom :</strong> " . htmlspecialchars($nom) . "</p>";
-echo "<p><strong>Prénom :</strong> " . htmlspecialchars($prenom) . "</p>";
-echo "<p><strong>Date de naissance :</strong> " . htmlspecialchars($dateNaiss) . "</p>";
+// Vérification de la date de naissance
+if ($datenais > $date) {
+    echo "<p>La date de naissance est dans le futur.</p>";
+    exit;
+}
 
-$dateInscription = date('Y-m-d');
-$stmt = mysqli_prepare($connect, "SELECT ideleve FROM eleves WHERE nom = ? AND prenom = ?");
-mysqli_stmt_bind_param($stmt, 'ss', $nom, $prenom);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-$exists = mysqli_num_rows($result) > 0;
-mysqli_stmt_close($stmt);
+// Vérification du même nom et prénom
+$verif = "SELECT * FROM eleves WHERE nom='$nom' AND prenom='$prenom'";
+$result1 = mysqli_query($connect, $verif);
 
-if ($exists) {
-    echo "<form method='post' action='valider_eleve.php'>";
-    echo "<input type='hidden' name='nom' value='" . htmlspecialchars($nom, ENT_QUOTES) . "'>";
-    echo "<input type='hidden' name='prenom' value='" . htmlspecialchars($prenom, ENT_QUOTES) . "'>";
-    echo "<input type='hidden' name='dateNaiss' value='" . htmlspecialchars($dateNaiss, ENT_QUOTES) . "'>";
-    echo "<div class='alert alert-error'>Un élève porte déjà ce nom et ce prénom. Confirmez-vous cet ajout ?</div>";
-    echo "<div class='actions'><button class='secondary' name='confirmation' value='non' type='submit'>Non</button><button name='confirmation' value='oui' type='submit'>Oui, ajouter</button></div>";
+if (!$result1) {
+    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    exit;
+}
+
+if (mysqli_num_rows($result1) > 0) {
+    echo "<p>Un élève porte déjà le même nom et prénom. Confirmez-vous l'ajout ?</p>";
+    echo "<table border='1'>";
+    echo "<tr><th>Nom</th><th>Prénom</th><th>Date de naissance</th></tr>";
+    echo "<tr><td>$nom</td><td>$prenom</td><td>$datenais</td></tr>";
+    echo "</table>";
+    echo "<form action='valider_eleve.php' method='post'>";
+    echo "<input type='hidden' name='nom' value='$nom'>";
+    echo "<input type='hidden' name='prenom' value='$prenom'>";
+    echo "<input type='hidden' name='datenais' value='$datenais'>";
+    echo "<input type='submit' value='Valider'>";
     echo "</form>";
 } else {
-    $query = "INSERT INTO eleves (nom, prenom, dateNaiss, dateInscription) VALUES ('" .
-        mysqli_real_escape_string($connect, $nom) . "', '" .
-        mysqli_real_escape_string($connect, $prenom) . "', '" .
-        mysqli_real_escape_string($connect, $dateNaiss) . "', '$dateInscription')";
-    echo "<pre>" . htmlspecialchars($query) . "</pre>";
-    $insert = mysqli_query($connect, $query);
-    if (!$insert) {
-        echo "<div class='alert alert-error'>Insertion impossible : " . htmlspecialchars(mysqli_error($connect)) . "</div>";
+    $query = "INSERT INTO eleves VALUES (NULL,'$nom','$prenom','$datenais','$date')";
+    echo "<br>$query<br>";
+    $result2 = mysqli_query($connect, $query);
+
+    if (!$result2) {
+        echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
     } else {
-        echo "<div class='alert alert-success'>Élève ajouté avec succès.</div>";
+        echo "<p>L'élève $nom $prenom a été ajouté.</p>";
     }
 }
-echo "</div></main>";
+
 mysqli_close($connect);
 ?>

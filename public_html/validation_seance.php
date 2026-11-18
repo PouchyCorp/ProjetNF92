@@ -1,25 +1,26 @@
 <?php
-require_once 'connexion.php';
+include("connexion.php");
 
-// Une séance ne peut être validée que si elle est déjà passée.
-$today = date('Y-m-d');
-$query = "SELECT s.idseance, s.DateSeance, t.nom
-          FROM seances s INNER JOIN themes t ON s.idtheme = t.idtheme
-          WHERE s.DateSeance < '$today'
-          ORDER BY s.DateSeance DESC, t.nom";
+date_default_timezone_set('Europe/Paris');
+$today = date("Y-m-d");
+
+$query = "SELECT * FROM seances INNER JOIN themes
+          ON seances.idtheme=themes.idtheme
+          WHERE seances.DateSeance<'$today'
+          ORDER BY seances.DateSeance";
 $result = mysqli_query($connect, $query);
-echo "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Validation séance</title><link rel='stylesheet' href='projet.css'></head><body><main class='page'><h1>Valider une séance</h1>";
-if (!$result) {
-    echo "<div class='alert alert-error'>Erreur : " . htmlspecialchars(mysqli_error($connect)) . "</div>";
-} elseif (mysqli_num_rows($result) === 0) {
-    echo "<div class='alert alert-error'>Aucune séance passée.</div>";
-} else {
-    echo "<form class='card' method='post' action='valider_seance.php'><div class='field'><label for='choixseancefaite'>Séance passée</label><select id='choixseancefaite' name='choixseancefaite' size='6' required>";
-    while ($row = mysqli_fetch_assoc($result)) {
-        echo "<option value='" . (int)$row['idseance'] . "'>" . htmlspecialchars($row['nom'] . ' - ' . $row['DateSeance']) . "</option>";
-    }
-    echo "</select></div><div class='actions'><button type='submit'>Saisir les notes</button></div></form>";
+
+echo "<h1>Valider une séance</h1>";
+echo "<form method='post' action='valider_seance.php'>";
+echo "<select name='choixseancefaite' size='5'>";
+
+while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) {
+    echo "<option value='$row[0]'>$row[8] - $row[1]</option>";
 }
-echo "</main></body></html>";
+
+echo "</select>";
+echo "<br><input type='submit' value='Valider'>";
+echo "</form>";
+
 mysqli_close($connect);
 ?>

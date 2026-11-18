@@ -1,30 +1,25 @@
 <?php
-require_once 'connexion.php';
+date_default_timezone_set('Europe/Paris');
+$date = date("Y-m-d");
 
-// Cette page reçoit la confirmation après la détection d'un doublon.
-$nom = trim((string)($_POST['nom'] ?? ''));
-$prenom = trim((string)($_POST['prenom'] ?? ''));
-$dateNaiss = trim((string)($_POST['dateNaiss'] ?? ''));
-$confirmation = $_POST['confirmation'] ?? '';
+include("connexion.php");
 
-echo "<main class='page'><h1>Confirmation élève</h1><div class='card'>";
-if ($confirmation !== 'oui') {
-    echo "<div class='alert alert-error'>L'enregistrement a été abandonné.</div>";
-} elseif ($nom === '' || $prenom === '' || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $dateNaiss)) {
-    echo "<div class='alert alert-error'>Informations invalides.</div>";
+$nom = $_POST['nom'];
+$prenom = $_POST['prenom'];
+$datenais = $_POST['datenais'];
+
+$nom = mysqli_real_escape_string($connect, $nom);
+$prenom = mysqli_real_escape_string($connect, $prenom);
+
+$query = "INSERT INTO eleves VALUES (NULL,'$nom','$prenom','$datenais','$date')";
+echo "<br>$query<br>";
+$result = mysqli_query($connect, $query);
+
+if (!$result) {
+    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
 } else {
-    $dateInscription = date('Y-m-d');
-    $query = "INSERT INTO eleves (nom, prenom, dateNaiss, dateInscription) VALUES ('" .
-        mysqli_real_escape_string($connect, $nom) . "', '" .
-        mysqli_real_escape_string($connect, $prenom) . "', '" .
-        mysqli_real_escape_string($connect, $dateNaiss) . "', '$dateInscription')";
-    echo "<pre>" . htmlspecialchars($query) . "</pre>";
-    if (mysqli_query($connect, $query)) {
-        echo "<div class='alert alert-success'>Élève ajouté avec succès.</div>";
-    } else {
-        echo "<div class='alert alert-error'>Insertion impossible : " . htmlspecialchars(mysqli_error($connect)) . "</div>";
-    }
+    echo "<p>L'élève $nom $prenom né(e) le $datenais a été ajouté.</p>";
 }
-echo "<div class='actions'><a class='button' href='ajout_eleve.html'>Nouvel élève</a></div></div></main>";
+
 mysqli_close($connect);
 ?>

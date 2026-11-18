@@ -1,88 +1,64 @@
 <?php
-require_once 'connexion.php';
+include("connexion.php");
 
-// Construit un champ de saisie pour chaque élève inscrit.
-$idseance = filter_input(INPUT_POST, 'choixseancefaite', FILTER_VALIDATE_INT);
+$idseance = $_POST['choixseancefaite'];
 
-echo "<!DOCTYPE html>";
-echo "<html lang='fr'>";
-echo "<head>";
-echo "<meta charset='UTF-8'>";
-echo "<meta name='viewport' content='width=device-width, initial-scale=1'>";
-echo "<title>Saisie des notes</title>";
-echo "<link rel='stylesheet' href='projet.css'>";
-echo "</head>";
-echo "<body>";
-echo "<main class='page'>";
-echo "<h1>Notes de la séance</h1>";
+date_default_timezone_set('Europe/Paris');
+$date = date("Y-m-d");
 
-if (!$idseance) {
-    echo "<div class='alert alert-error'>Séance invalide.</div>";
-} else {
-    $stmt = mysqli_prepare(
-        $connect,
-        "SELECT s.DateSeance, t.nom
-         FROM seances s
-         INNER JOIN themes t ON s.idtheme = t.idtheme
-         WHERE s.idseance = ?"
-    );
-    mysqli_stmt_bind_param($stmt, 'i', $idseance);
-    mysqli_stmt_execute($stmt);
-    $session = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-    mysqli_stmt_close($stmt);
-    if (!$session) {
-        echo "<div class='alert alert-error'>Séance introuvable.</div>";
-    } elseif ($session['DateSeance'] >= date('Y-m-d')) {
-        echo "<div class='alert alert-error'>Seules les séances passées peuvent être notées.</div>";
-    } else {
-        $stmt = mysqli_prepare(
-            $connect,
-            "SELECT e.ideleve, e.nom, e.prenom, i.note
-             FROM inscription i
-             INNER JOIN eleves e ON i.ideleve = e.ideleve
-             WHERE i.idseance = ?
-             ORDER BY e.nom, e.prenom"
-        );
-        mysqli_stmt_bind_param($stmt, 'i', $idseance);
-        mysqli_stmt_execute($stmt);
-        $students = mysqli_stmt_get_result($stmt);
-        echo "<p>" . htmlspecialchars($session['nom'] . ' - ' . $session['DateSeance']) . "</p>";
+$query1 = "SELECT * FROM seances WHERE idseance='$idseance'";
+$result1 = mysqli_query($connect, $query1);
 
-        if (mysqli_num_rows($students) === 0) {
-            echo "<div class='alert alert-error'>Aucun élève inscrit à cette séance.</div>";
-        } else {
-            echo "<form class='card' method='post' action='noter_eleves.php'>";
-            echo "<input type='hidden' name='idseance' value='" . (int)$idseance . "'>";
-            echo "<div class='table-wrap'>";
-            echo "<table>";
-            echo "<thead><tr><th>Élève</th><th>Nombre de fautes (0 à 40)</th></tr></thead>";
-            echo "<tbody>";
-
-            while ($student = mysqli_fetch_assoc($students)) {
-                $value = (int)$student['note'] >= 0 ? (int)$student['note'] : '';
-                echo "<tr>";
-                echo "<td>" . htmlspecialchars($student['nom'] . ' ' . $student['prenom']) . "</td>";
-                echo "<td>";
-                echo "<input type='number' name='note[" . (int)$student['ideleve'] . "]'";
-                echo " min='0' max='40' value='" . htmlspecialchars((string)$value) . "' required>";
-                echo "</td>";
-                echo "</tr>";
-            }
-
-            echo "</tbody></table>";
-            echo "</div>";
-            echo "<div class='actions'>";
-            echo "<button type='submit'>Enregistrer les notes</button>";
-            echo "</div>";
-            echo "</form>";
-        }
-        mysqli_stmt_close($stmt);
-    }
+if (!$result1) {
+    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    exit;
 }
 
-echo "</main>";
-echo "</body>";
-echo "</html>";
+$row1 = mysqli_fetch_array($result1, MYSQLI_NUM);
+
+if (!$row1) {
+    echo "<p>Séance introuvable.</p>";
+    exit;
+}
+
+if ($row1[1] >= $date) {
+    echo "<p>Seules les séances passées peuvent être notées.</p>";
+    exit;
+}
+
+$query2 = "SELECT * FROM inscription INNER JOIN eleves
+           ON inscription.ideleve=eleves.ideleve
+           WHERE inscription.idseance='$idseance'";
+$result2 = mysqli_query($connect, $query2);
+
+if (!$result2) {
+    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    exit;
+}
+
+echo "<h1>Notes de la séance</h1>";
+echo "<form method='post' action='noter_eleves.php'>";
+echo "<input type='hidden' name='idseance' value='$idseance'>";
+echo "<table border='1'>";
+echo "<tr><th>Élève</th><th>Nombre de fautes (0 à 40)</th></tr>";
+
+while ($row2 = mysqli_fetch_array($result2, MYSQLI_NUM)) {
+    $ideleve = $row2[1];
+    $note = $row2[2];
+
+    if ($note < 0) {
+        $note = "";
+    }
+
+    echo "<tr>";
+    echo "<td>".$row2[4]." ".$row2[5]."</td>";
+    echo "<td><input type='number' name='note_$ideleve' min='0' max='40' value='$note'></td>";
+    echo "</tr>";
+}
+
+echo "</table>";
+echo "<br><input type='submit' value='Enregistrer les notes'>";
+echo "</form>";
 
 mysqli_close($connect);
 ?>

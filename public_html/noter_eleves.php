@@ -1,35 +1,36 @@
 <?php
-require_once 'connexion.php';
+include("connexion.php");
 
-// Une seule requête UPDATE est effectuée pour chaque élève.
-$idseance = filter_input(INPUT_POST, 'idseance', FILTER_VALIDATE_INT);
-$notes = $_POST['note'] ?? [];
-echo "<main class='page'><h1>Enregistrement des notes</h1><div class='card'>";
-if (!$idseance || !is_array($notes) || count($notes) === 0) {
-    echo "<div class='alert alert-error'>Aucune note valide à enregistrer.</div>";
-} else {
-    $count = 0;
-    $errors = 0;
-    foreach ($notes as $ideleve => $note) {
-        $ideleve = filter_var($ideleve, FILTER_VALIDATE_INT);
-        $note = filter_var($note, FILTER_VALIDATE_INT);
-        if ($ideleve === false || $note === false || $note < 0 || $note > 40) {
-            $errors++;
-            continue;
-        }
-        $query = "UPDATE inscription SET note = " . (int)$note . " WHERE idseance = " . (int)$idseance . " AND ideleve = " . (int)$ideleve;
-        if (mysqli_query($connect, $query) && mysqli_affected_rows($connect) >= 0) {
-            $count++;
+$idseance = $_POST['idseance'];
+$query1 = "SELECT * FROM inscription WHERE idseance='$idseance'";
+$result1 = mysqli_query($connect, $query1);
+
+if (!$result1) {
+    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    exit;
+}
+
+while ($row1 = mysqli_fetch_array($result1, MYSQLI_NUM)) {
+    $ideleve = $row1[1];
+    $name = "note_$ideleve";
+
+    if (isset($_POST[$name]) && $_POST[$name] !== '') {
+        $note = $_POST[$name];
+
+        if ($note >= 0 && $note <= 40) {
+            $query2 = "UPDATE inscription SET note=$note WHERE ideleve='$ideleve' AND idseance='$idseance'";
+            echo "<br>$query2<br>";
+            $result2 = mysqli_query($connect, $query2);
+
+            if (!$result2) {
+                echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+            }
         } else {
-            $errors++;
+            echo "<p>Une note doit être comprise entre 0 et 40.</p>";
         }
-    }
-    if ($errors === 0) {
-        echo "<div class='alert alert-success'>$count note(s) enregistrée(s).</div>";
-    } else {
-        echo "<div class='alert alert-error'>Certaines notes sont invalides ou n'ont pas pu être mises à jour ($errors erreur(s)).</div>";
     }
 }
-echo "<div class='actions'><a class='button' href='validation_seance.php'>Revenir aux séances</a></div></div></main>";
+
+echo "<p>Les notes ont été mises à jour.</p>";
 mysqli_close($connect);
 ?>

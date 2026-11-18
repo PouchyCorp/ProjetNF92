@@ -1,24 +1,46 @@
 <?php
-require_once 'connexion.php';
+include("connexion.php");
 
-// Liste les inscriptions dont la séance n'a pas encore eu lieu.
-$today = date('Y-m-d');
-$query = "SELECT i.idseance, i.ideleve, e.nom, e.prenom, s.DateSeance, t.nom AS theme
-          FROM inscription i
-          INNER JOIN eleves e ON i.ideleve = e.ideleve
-          INNER JOIN seances s ON i.idseance = s.idseance
-          INNER JOIN themes t ON s.idtheme = t.idtheme
-          WHERE s.DateSeance >= '$today'
-          ORDER BY s.DateSeance, e.nom";
-$result = mysqli_query($connect, $query);
-echo "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Désinscription</title><link rel='stylesheet' href='projet.css'></head><body><main class='page'><h1>Désinscrire un élève</h1>";
-if (!$result) echo "<div class='alert alert-error'>Erreur : " . htmlspecialchars(mysqli_error($connect)) . "</div>";
-elseif (mysqli_num_rows($result) === 0) echo "<div class='alert alert-error'>Aucune inscription à une séance future.</div>";
-else {
-    echo "<form class='card' method='post' action='desinscrire_seance.php'><div class='field'><label for='inscription'>Inscription</label><select id='inscription' name='inscription' size='8' required>";
-    while ($row = mysqli_fetch_assoc($result)) echo "<option value='" . (int)$row['idseance'] . ':' . (int)$row['ideleve'] . "'>" . htmlspecialchars($row['DateSeance'] . ' - ' . $row['theme'] . ' - ' . $row['nom'] . ' ' . $row['prenom']) . "</option>";
-    echo "</select></div><div class='actions'><button type='submit'>Désinscrire</button></div></form>";
+echo "<h1>Désinscrire un élève</h1>";
+echo "<form method='post' action='desinscription_seance.php'>";
+echo "<label>Élève :</label><br>";
+echo "<select name='ideleve' size='5'>";
+
+$query1 = "SELECT * FROM eleves";
+$result1 = mysqli_query($connect, $query1);
+
+while ($row1 = mysqli_fetch_array($result1, MYSQLI_NUM)) {
+    echo "<option value='$row1[0]'>$row1[1] $row1[2]</option>";
 }
-echo "</main></body></html>";
+
+echo "</select>";
+echo "<br><input type='submit' value='Choisir les séances'>";
+echo "</form>";
+
+if (!empty($_POST['ideleve'])) {
+    $ideleve = $_POST['ideleve'];
+    date_default_timezone_set('Europe/Paris');
+    $today = date("Y-m-d");
+
+    $query2 = "SELECT * FROM inscription
+               INNER JOIN seances ON inscription.idseance=seances.idseance
+               INNER JOIN themes ON seances.idtheme=themes.idtheme
+               WHERE inscription.ideleve='$ideleve'
+               AND seances.DateSeance>='$today'";
+    $result2 = mysqli_query($connect, $query2);
+
+    echo "<form method='post' action='desinscrire_seance.php'>";
+    echo "<input type='hidden' name='ideleve' value='$ideleve'>";
+    echo "<select name='idseance' size='5'>";
+
+    while ($row2 = mysqli_fetch_array($result2, MYSQLI_NUM)) {
+        echo "<option value='$row2[0]'>$row2[8] - $row2[4]</option>";
+    }
+
+    echo "</select>";
+    echo "<br><input type='submit' value='Désinscrire'>";
+    echo "</form>";
+}
+
 mysqli_close($connect);
 ?>

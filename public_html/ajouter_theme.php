@@ -1,36 +1,53 @@
 <?php
-require_once 'connexion.php';
+include("connexion.php");
 
-// Recherche d'abord le thème afin de le réactiver si nécessaire.
-$nom = trim((string)($_POST['nom'] ?? ''));
-$descriptif = trim((string)($_POST['descriptif'] ?? ''));
-echo "<main class='page'><h1>Ajout du thème</h1><div class='card'>";
-if ($nom === '' || mb_strlen($nom) > 30 || $descriptif === '') {
-    echo "<div class='alert alert-error'>Le nom et le descriptif sont obligatoires.</div>";
-} else {
-    $stmt = mysqli_prepare($connect, "SELECT idtheme, supprime FROM themes WHERE nom = ?");
-    mysqli_stmt_bind_param($stmt, 's', $nom);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
-    $theme = mysqli_fetch_assoc($result);
-    mysqli_stmt_close($stmt);
+$nom = $_POST['nom'];
+$descriptif = $_POST['descriptif'];
 
-    if ($theme) {
-        if ((int)$theme['supprime'] === 1) {
-            $query = "UPDATE themes SET supprime = 0, descriptif = '" . mysqli_real_escape_string($connect, $descriptif) . "' WHERE idtheme = " . (int)$theme['idtheme'];
-            echo "<pre>" . htmlspecialchars($query) . "</pre>";
-            $ok = mysqli_query($connect, $query);
-            echo $ok ? "<div class='alert alert-success'>Thème réactivé avec succès.</div>" : "<div class='alert alert-error'>Réactivation impossible.</div>";
+$nom = mysqli_real_escape_string($connect, $nom);
+$descriptif = mysqli_real_escape_string($connect, $descriptif);
+
+if (empty($nom) || empty($descriptif)) {
+    echo "<p>Un champ est vide.</p>";
+    exit;
+}
+
+// Cherche un thème ayant déjà ce nom
+$verif = "SELECT * FROM themes WHERE nom='$nom'";
+$result = mysqli_query($connect, $verif);
+
+if (!$result) {
+    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    exit;
+}
+
+if (mysqli_num_rows($result) > 0) {
+    $row = mysqli_fetch_array($result, MYSQLI_NUM);
+
+    if ($row[2] == 1) {
+        $query = "UPDATE themes SET supprime=0, descriptif='$descriptif' WHERE idtheme='$row[0]'";
+        echo "<br>$query<br>";
+        $result2 = mysqli_query($connect, $query);
+
+        if (!$result2) {
+            echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
         } else {
-            echo "<div class='alert alert-error'>Ce thème existe déjà et est déjà actif.</div>";
+            echo "<p>Le thème a été réactivé.</p>";
         }
     } else {
-        $query = "INSERT INTO themes (nom, supprime, descriptif) VALUES ('" . mysqli_real_escape_string($connect, $nom) . "', 0, '" . mysqli_real_escape_string($connect, $descriptif) . "')";
-        echo "<pre>" . htmlspecialchars($query) . "</pre>";
-        $ok = mysqli_query($connect, $query);
-        echo $ok ? "<div class='alert alert-success'>Thème ajouté avec succès.</div>" : "<div class='alert alert-error'>Ajout impossible : " . htmlspecialchars(mysqli_error($connect)) . "</div>";
+        echo "<p>Ce thème existe déjà et est actif.</p>";
+    }
+} else {
+    $query = "INSERT INTO themes VALUES (NULL,'$nom',0,'$descriptif')";
+    echo "<br>$query<br>";
+    $result2 = mysqli_query($connect, $query);
+
+    if (!$result2) {
+        echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    } else {
+        echo "<p>Le thème a été ajouté.</p>";
     }
 }
-echo "<div class='actions'><a class='button' href='ajout_theme.html'>Ajouter un autre thème</a></div></div></main>";
+
 mysqli_close($connect);
 ?>

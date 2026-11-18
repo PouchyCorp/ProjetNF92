@@ -1,20 +1,22 @@
 <?php
-require_once 'connexion.php';
+include("connexion.php");
 
-// Met à jour le booléen supprime au lieu de supprimer le tuple.
-$idtheme = filter_input(INPUT_POST, 'idtheme', FILTER_VALIDATE_INT);
-echo "<main class='page'><h1>Suppression du thème</h1><div class='card'>";
-if (!$idtheme) {
-    echo "<div class='alert alert-error'>Sélection invalide.</div>";
-} else {
-    $query = "UPDATE themes SET supprime = 1 WHERE idtheme = " . (int)$idtheme;
-    echo "<pre>" . htmlspecialchars($query) . "</pre>";
-    if (mysqli_query($connect, $query)) {
-        echo "<div class='alert alert-success'>Thème désactivé. Les anciennes séances restent conservées.</div>";
-    } else {
-        echo "<div class='alert alert-error'>Suppression impossible : " . htmlspecialchars(mysqli_error($connect)) . "</div>";
-    }
+$idtheme = $_POST['idtheme'];
+
+if (empty($idtheme)) {
+    echo "<p>Il faut sélectionner un thème.</p>";
+    exit;
 }
-echo "</div></main>";
+
+$query = "UPDATE themes SET supprime=1 WHERE idtheme='$idtheme'";
+echo "<br>$query<br>";
+$result = mysqli_query($connect, $query);
+
+if (!$result) {
+    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+} else {
+    echo "<p>Le thème a été supprimé. Les anciennes séances sont conservées.</p>";
+}
+
 mysqli_close($connect);
 ?>

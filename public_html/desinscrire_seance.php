@@ -1,27 +1,29 @@
 <?php
-require_once 'connexion.php';
+include("connexion.php");
 
-// Vérifie encore la date avant de supprimer l'inscription.
-$inscription = trim((string)($_POST['inscription'] ?? ''));
-echo "<main class='page'><h1>Désinscription</h1><div class='card'>";
-if (!preg_match('/^(\d+):(\d+)$/', $inscription, $ids)) echo "<div class='alert alert-error'>Sélection invalide.</div>";
-else {
-    $idseance = (int)$ids[1];
-    $ideleve = (int)$ids[2];
-    $stmt = mysqli_prepare($connect, "SELECT DateSeance FROM seances WHERE idseance = ?");
-    mysqli_stmt_bind_param($stmt, 'i', $idseance);
-    mysqli_stmt_execute($stmt);
-    $seance = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
-    mysqli_stmt_close($stmt);
-    if (!$seance) echo "<div class='alert alert-error'>Séance introuvable.</div>";
-    elseif ($seance['DateSeance'] < date('Y-m-d')) echo "<div class='alert alert-error'>Impossible de désinscrire un élève d'une séance déjà passée.</div>";
-    else {
-        $query = "DELETE FROM inscription WHERE idseance = " . $idseance . " AND ideleve = " . $ideleve;
-        echo "<pre>" . htmlspecialchars($query) . "</pre>";
-        if (mysqli_query($connect, $query)) echo "<div class='alert alert-success'>Élève désinscrit.</div>";
-        else echo "<div class='alert alert-error'>Désinscription impossible : " . htmlspecialchars(mysqli_error($connect)) . "</div>";
+$idseance = $_POST['idseance'];
+$ideleve = $_POST['ideleve'];
+
+date_default_timezone_set('Europe/Paris');
+$date = date("Y-m-d");
+
+$query1 = "SELECT * FROM seances WHERE idseance='$idseance'";
+$result1 = mysqli_query($connect, $query1);
+$row1 = mysqli_fetch_array($result1, MYSQLI_NUM);
+
+if ($row1[1] < $date) {
+    echo "<p>Impossible de désinscrire un élève d'une séance passée.</p>";
+} else {
+    $query2 = "DELETE FROM inscription WHERE idseance='$idseance' AND ideleve='$ideleve'";
+    echo "<br>$query2<br>";
+    $result2 = mysqli_query($connect, $query2);
+
+    if (!$result2) {
+        echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    } else {
+        echo "<p>L'élève a été désinscrit.</p>";
     }
 }
-echo "</div></main>";
+
 mysqli_close($connect);
 ?>

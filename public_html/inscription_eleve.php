@@ -1,38 +1,36 @@
 <?php
-require_once 'connexion.php';
+include("connexion.php");
 
-// Affiche seulement les séances futures ayant encore des places.
-$today = date('Y-m-d');
-$seanceQuery = "SELECT s.idseance, s.DateSeance, s.EffMax, t.nom,
-                (SELECT COUNT(*) FROM inscription i WHERE i.idseance = s.idseance) AS places
-                FROM seances s INNER JOIN themes t ON s.idtheme = t.idtheme
-                WHERE s.DateSeance >= '$today' AND t.supprime = 0
-                ORDER BY s.DateSeance, t.nom";
-$seances = mysqli_query($connect, $seanceQuery);
-$eleves = mysqli_query($connect, "SELECT ideleve, nom, prenom, dateNaiss FROM eleves ORDER BY nom, prenom");
-echo "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Inscription</title><link rel='stylesheet' href='projet.css'></head><body><main class='page'><h1>Inscrire un élève</h1>";
-if (!$seances || !$eleves) {
-    echo "<div class='alert alert-error'>Impossible de charger les données : " . htmlspecialchars(mysqli_error($connect)) . "</div>";
-} elseif (mysqli_num_rows($seances) === 0) {
-    echo "<div class='alert alert-error'>Aucune séance disponible dans le futur.</div>";
-} elseif (mysqli_num_rows($eleves) === 0) {
-    echo "<div class='alert alert-error'>Aucun élève enregistré.</div>";
-} else {
-    echo "<form class='card' method='post' action='inscrire_eleve.php'><div class='form-grid'><div class='field'><label for='choixeleve'>Élève</label><select id='choixeleve' name='choixeleve' size='6' required>";
-    while ($eleve = mysqli_fetch_assoc($eleves)) {
-        echo "<option value='" . (int)$eleve['ideleve'] . "'>" . htmlspecialchars($eleve['nom'] . ' ' . $eleve['prenom'] . ' - né(e) le ' . $eleve['dateNaiss']) . "</option>";
-    }
-    echo "</select></div><div class='field'><label for='choixseance'>Séance</label><select id='choixseance' name='choixseance' size='6' required>";
-    $available = false;
-    while ($seance = mysqli_fetch_assoc($seances)) {
-        $complet = (int)$seance['places'] >= (int)$seance['EffMax'];
-        if (!$complet) $available = true;
-        echo "<option value='" . (int)$seance['idseance'] . "'" . ($complet ? ' disabled' : '') . ">" . htmlspecialchars($seance['nom'] . ' - ' . $seance['DateSeance'] . ' (' . $seance['places'] . '/' . $seance['EffMax'] . ')') . "</option>";
-    }
-    echo "</select></div></div>";
-    echo $available ? "<div class='actions'><button type='submit'>Valider l'inscription</button></div>" : "<div class='alert alert-error'>Toutes les séances disponibles sont complètes.</div>";
-    echo "</form>";
+date_default_timezone_set('Europe/Paris');
+$today = date("Y-m-d");
+
+$query1 = "SELECT * FROM seances INNER JOIN themes
+           ON seances.idtheme=themes.idtheme
+           WHERE seances.DateSeance >= '$today' AND themes.supprime=0";
+$result1 = mysqli_query($connect, $query1);
+
+$query2 = "SELECT * FROM eleves";
+$result2 = mysqli_query($connect, $query2);
+
+echo "<h1>Inscription d'un élève</h1>";
+echo "<form method='post' action='inscrire_eleve.php'>";
+
+echo "<label>Séance :</label><br>";
+echo "<select name='choixseance' size='5'>";
+while ($row1 = mysqli_fetch_array($result1, MYSQLI_NUM)) {
+    echo "<option value='$row1[0]'>$row1[8] - $row1[1]</option>";
 }
-echo "</main></body></html>";
+echo "</select><br><br>";
+
+echo "<label>Élève :</label><br>";
+echo "<select name='choixeleve' size='5'>";
+while ($row2 = mysqli_fetch_array($result2, MYSQLI_NUM)) {
+    echo "<option value='$row2[0]'>$row2[1] $row2[2]</option>";
+}
+echo "</select><br><br>";
+
+echo "<input type='submit' value='Inscrire'>";
+echo "</form>";
+
 mysqli_close($connect);
 ?>
