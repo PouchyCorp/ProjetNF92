@@ -1,0 +1,160 @@
+body {
+    margin: 20px;
+    background-color: #dbe3ea;
+    color: #222222;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #26384a;
+    font-size: 28px;
+}
+
+h2 {
+    color: #26384a;
+}
+
+.menu-page {
+    margin: 0;
+    background-color: #b8c7d1;
+}
+
+.menu {
+    padding: 10px;
+}
+
+.brand,
+.brand-mark,
+.menu-section {
+    display: none;
+}
+
+.menu a {
+    display: block;
+    margin: 4px 0;
+    padding: 8px;
+    background-color: #eeeeee;
+    border: 1px solid #777777;
+    color: #222222;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background-color: #ffffff;
+}
+
+.page {
+    max-width: 900px;
+}
+
+.accueil {
+    min-height: 400px;
+}
+
+.accueil img {
+    max-width: 500px;
+}
+
+.eyebrow,
+.lead {
+    color: #555555;
+}
+
+.card,
+.alert,
+table,
+input,
+select,
+textarea,
+button,
+.button {
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    max-width: 700px;
+    padding: 15px;
+    background-color: #ffffff;
+    border: 1px solid #777777;
+}
+
+.form-grid {
+    max-width: 600px;
+}
+
+.field {
+    margin-bottom: 12px;
+}
+
+.field-full {
+    display: block;
+}
+
+label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    max-width: 500px;
+    margin: 3px 0;
+    padding: 5px;
+    border: 1px solid #777777;
+    background-color: #ffffff;
+}
+
+.actions {
+    margin-top: 12px;
+}
+
+button,
+.button,
+input[type="submit"] {
+    margin: 3px;
+    padding: 6px 12px;
+    border: 1px solid #555555;
+    background-color: #eeeeee;
+    color: #222222;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.button:hover,
+input[type="submit"]:hover {
+    background-color: #dddddd;
+}
+
+.alert {
+    max-width: 700px;
+    margin: 10px 0;
+    padding: 8px;
+    border: 1px solid #777777;
+}
+
+.alert-success {
+    background-color: #ddf0dd;
+}
+
+.alert-error {
+    background-color: #f1dddd;
+}
+
+.table-wrap {
+    max-width: 800px;
+}
+
+table {
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+th,
+td {
+    padding: 7px;
+    border: 1px solid #777777;
+    text-align: left;
+}

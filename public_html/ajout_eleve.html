@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nouvel élève</title>
+    <link rel="stylesheet" href="projet.css">
+</head>
+<body>
+<main class="page">
+    <h1>Nouvel élève</h1>
+    <form class="card" action="ajouter_eleve.php" method="post">
+        <div class="form-grid">
+            <div class="field">
+                <label for="nom">Nom</label>
+                <input id="nom" name="nom" type="text" maxlength="30" pattern="[A-Za-zÀ-ÿ' -]+" required>
+            </div>
+            <div class="field">
+                <label for="prenom">Prénom</label>
+                <input id="prenom" name="prenom" type="text" maxlength="30" pattern="[A-Za-zÀ-ÿ' -]+" required>
+            </div>
+            <div class="field field-full">
+                <label for="dateNaiss">Date de naissance</label>
+                <input id="dateNaiss" name="dateNaiss" type="date" required>
+            </div>
+        </div>
+        <div class="actions"><button type="submit">Ajouter l'élève</button></div>
+    </form>
+</main>
+</body>
+</html>

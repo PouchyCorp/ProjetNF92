@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Auto-école - Gestion des séances</title>
+    <style>
+        html, body { margin: 0; height: 100%; }
+        .layout { display: grid; grid-template-columns: 250px 1fr; height: 100vh; }
+        iframe { border: 0; width: 100%; height: 100%; background: #f5f7fb; }
+        @media (max-width: 760px) { .layout { grid-template-columns: 190px 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <iframe src="menu.html" title="Menu principal"></iframe>
+        <iframe name="principal" src="accueil.html" title="Contenu principal"></iframe>
+    </div>
+</body>
+</html>

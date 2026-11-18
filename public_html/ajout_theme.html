@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ajouter un thème</title>
+    <link rel="stylesheet" href="projet.css">
+</head>
+<body>
+<main class="page">
+    <h1>Ajouter un thème</h1>
+    <form class="card" action="ajouter_theme.php" method="post">
+        <div class="form-grid">
+            <div class="field">
+                <label for="nom">Nom du thème</label>
+                <input id="nom" name="nom" type="text" maxlength="30" required>
+            </div>
+            <div class="field field-full">
+                <label for="descriptif">Descriptif</label>
+                <textarea id="descriptif" name="descriptif" rows="5" required></textarea>
+            </div>
+        </div>
+        <div class="actions"><button type="submit">Ajouter le thème</button></div>
+    </form>
+</main>
+</body>
+</html>
