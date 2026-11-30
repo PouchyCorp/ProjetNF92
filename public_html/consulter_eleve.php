@@ -20,7 +20,7 @@ echo "<h1>Informations de l'élève</h1>";
 echo "<table border='1'>";
 echo "<tr><th>ID</th><th>Nom</th><th>Prénom</th><th>Date de naissance</th><th>Date d'inscription</th></tr>";
 
-while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) {
+while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) { // afficher les informations de l'élève sélectionné dans le tableau (c'était laborieux)
     echo "<tr>";
     echo "<td>$row[0]</td>";
     echo "<td>$row[1]</td>";
