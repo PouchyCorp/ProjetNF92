@@ -1,3 +1,7 @@
+/* J'ai préférer creer un schema pour gérer la base puisque l'interface phpMyAdmin n'est pas pratique 
+Je l'ai importé dans phpMyAdmin */
+
+
 CREATE TABLE eleves (
     ideleve INT NOT NULL AUTO_INCREMENT,
     nom VARCHAR(30) NOT NULL,
@@ -5,7 +9,7 @@ CREATE TABLE eleves (
     dateNaiss DATE NOT NULL,
     dateInscription DATE NOT NULL,
     PRIMARY KEY (ideleve)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4; /* Vu sur stackoverflow pour regler un bug de caractères spéciaux */
 
 CREATE TABLE themes (
     idtheme INT NOT NULL AUTO_INCREMENT,
