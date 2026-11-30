@@ -2,10 +2,10 @@
 date_default_timezone_set('Europe/Paris');
 
 // Remplacez les valeurs par celles fournies pour votre compte UTC.
-$dbhost = getenv('NF92_DB_HOST') ?: 'tuxa.sme.utc';
-$dbuser = getenv('NF92_DB_USER') ?: 'nf92SXXX';
-$dbpass = getenv('NF92_DB_PASS') ?: '';
-$dbname = getenv('NF92_DB_NAME') ?: 'nf92SXXX';
+$dbhost = 'tuxa.sme.utc';
+$dbuser = 'nf92a005';
+$dbpass = 'gjkQ5QxN3eND';
+$dbname = 'nf92a005';
 
 $connect = mysqli_connect($dbhost, $dbuser, $dbpass, $dbname);
 
