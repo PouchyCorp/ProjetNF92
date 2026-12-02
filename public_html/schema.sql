@@ -32,7 +32,7 @@ CREATE TABLE seances (
 CREATE TABLE inscription (
     idseance INT NOT NULL,
     ideleve INT NOT NULL,
-    note INT NOT NULL DEFAULT -1,
+    note INT NULL DEFAULT NULL Nullable,
     PRIMARY KEY (idseance, ideleve),
     CONSTRAINT fk_inscription_seance FOREIGN KEY (idseance) REFERENCES seances(idseance),
     CONSTRAINT fk_inscription_eleve FOREIGN KEY (ideleve) REFERENCES eleves(ideleve)

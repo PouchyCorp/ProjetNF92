@@ -35,7 +35,7 @@ $resultat_inscription_existante = mysqli_query($connect, $requete_inscription_ex
 if (mysqli_num_rows($resultat_inscription_existante) > 0) {
     echo "<p>Cet élève est déjà inscrit à cette séance.</p>";
 } else {
-    $requete_ajout_inscription = "INSERT INTO inscription VALUES ('$idseance','$ideleve',-1)";
+    $requete_ajout_inscription = "INSERT INTO inscription (idseance, ideleve, note) VALUES ('$idseance','$ideleve',NULL)";
     $resultat_ajout_inscription = mysqli_query($connect, $requete_ajout_inscription);
 
     if (!$resultat_ajout_inscription) {

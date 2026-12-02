@@ -46,14 +46,19 @@ while ($eleve_inscrit = mysqli_fetch_array($resultat_eleves_inscrits, MYSQLI_NUM
     $ideleve = $eleve_inscrit[1];
     $note = $eleve_inscrit[2];
 
-    if ($note < 0) {
+    if ($note === null || $note < 0) {
         $note = "";
     }
 
+    $champ_sans_note = "sans_note_$ideleve";
+    $case_sans_note = $eleve_inscrit[2] === null || $eleve_inscrit[2] < 0 ? "checked" : "";
+
     echo "<tr>";
     echo "<td>".$eleve_inscrit[4]." ".$eleve_inscrit[5]."</td>";
-    echo "<td><input type='number' name='note_$ideleve' min='0' max='40' value='$note'></td>";
-    echo "</tr>";
+    echo "<td>
+        <input type='number' name='note_$ideleve' min='0' max='40' value='$note'>
+        <label><input type='checkbox' name='$champ_sans_note' value='1' $case_sans_note> Sans note (NULL)</label>
+    </td>";
 }
 
 echo "</table>";
