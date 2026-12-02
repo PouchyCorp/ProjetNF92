@@ -36,11 +36,10 @@ if (mysqli_num_rows($result3) > 0) {
     echo "<p>Cet élève est déjà inscrit à cette séance.</p>";
 } else {
     $query4 = "INSERT INTO inscription VALUES ('$idseance','$ideleve',-1)";
-    echo "<br>$query4<br>";
     $result4 = mysqli_query($connect, $query4);
 
     if (!$result4) {
-        echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+        echo "<p>La requête n'a pas pu aboutir.</p>";
     } else {
         echo "<p>L'inscription a été enregistrée.</p>";
     }

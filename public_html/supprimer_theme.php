@@ -9,11 +9,10 @@ if (empty($idtheme)) {
 }
 
 $query = "UPDATE themes SET supprime=1 WHERE idtheme='$idtheme'";
-echo "<br>$query<br>";
 $result = mysqli_query($connect, $query);
 
 if (!$result) {
-    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    echo "<p>La requête n'a pas pu aboutir.</p>";
 } else {
     echo "<p>Le thème a été supprimé. Les anciennes séances sont conservées.</p>";
 }

@@ -10,7 +10,7 @@ $query1 = "SELECT * FROM seances WHERE idseance='$idseance'";
 $result1 = mysqli_query($connect, $query1);
 
 if (!$result1) {
-    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
 
@@ -32,7 +32,7 @@ $query2 = "SELECT * FROM inscription INNER JOIN eleves
 $result2 = mysqli_query($connect, $query2);
 
 if (!$result2) {
-    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
 

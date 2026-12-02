@@ -1,7 +1,8 @@
 <?php
+echo "<!DOCTYPE html><html lang='fr'><head><meta charset='UTF-8'><title>Gestion auto-école</title><link rel='stylesheet' href='projet.css'></head><body><main class='page'>";
+
 date_default_timezone_set('Europe/Paris');
 
-// Remplacez les valeurs par celles fournies pour votre compte UTC.
 $dbhost = 'tuxa.sme.utc';
 $dbuser = 'nf92a005';
 $dbpass = 'gjkQ5QxN3eND';
@@ -11,7 +12,7 @@ $connect = mysqli_connect($dbhost, $dbuser, $dbpass, $dbname);
 
 if (!$connect) {
     http_response_code(500);
-    echo "<main class='page'><div class='alert alert-error'>Connexion à la base de données impossible.</div></main>";
+    echo "<div class='alert alert-error'>Connexion à la base de données impossible.</div></main></body></html>";
     exit;
 }
 

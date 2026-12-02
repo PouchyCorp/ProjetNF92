@@ -12,7 +12,7 @@ $query = "SELECT * FROM eleves WHERE ideleve='$ideleve'";
 $result = mysqli_query($connect, $query);
 
 if (!$result) {
-    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
 

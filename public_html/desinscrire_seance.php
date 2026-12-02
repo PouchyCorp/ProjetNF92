@@ -15,11 +15,10 @@ if ($row1[1] < $date) {
     echo "<p>Impossible de désinscrire un élève d'une séance passée.</p>";
 } else {
     $query2 = "DELETE FROM inscription WHERE idseance='$idseance' AND ideleve='$ideleve'";
-    echo "<br>$query2<br>";
     $result2 = mysqli_query($connect, $query2);
 
     if (!$result2) {
-        echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+        echo "<p>La requête n'a pas pu aboutir.</p>";
     } else {
         echo "<p>L'élève a été désinscrit.</p>";
     }

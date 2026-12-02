@@ -7,7 +7,7 @@ $result = mysqli_query($connect, $query);
 echo "<h1>Création d'une nouvelle séance</h1>";
 
 if (!$result) {
-    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
 

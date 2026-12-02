@@ -22,7 +22,7 @@ $verif = "SELECT * FROM seances WHERE idtheme='$idtheme' AND DateSeance='$date'"
 $result = mysqli_query($connect, $verif);
 
 if (!$result) {
-    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
 
@@ -30,11 +30,10 @@ if (mysqli_num_rows($result) > 0) {
     echo "<p>Il existe déjà une séance pour ce thème à cette date.</p>";
 } else {
     $query = "INSERT INTO seances VALUES (NULL,'$date','$effmax','$idtheme')";
-    echo "<br>$query<br>";
     $result2 = mysqli_query($connect, $query);
 
     if (!$result2) {
-        echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+        echo "<p>La requête n'a pas pu aboutir.</p>";
     } else {
         echo "<p>Une nouvelle séance a été créée.</p>";
     }

@@ -5,7 +5,7 @@ $query = "SELECT * FROM themes WHERE supprime=0 ORDER BY nom";
 $result = mysqli_query($connect, $query);
 
 if (!$result) {
-    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
 

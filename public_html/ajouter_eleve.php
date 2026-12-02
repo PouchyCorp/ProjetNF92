@@ -32,7 +32,7 @@ $verif = "SELECT * FROM eleves WHERE nom='$nom' AND prenom='$prenom'";
 $result1 = mysqli_query($connect, $verif);
 
 if (!$result1) {
-    echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+    echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
 
@@ -50,11 +50,10 @@ if (mysqli_num_rows($result1) > 0) {
     echo "</form>";
 } else {
     $query = "INSERT INTO eleves VALUES (NULL,'$nom','$prenom','$datenais','$date')";
-    echo "<br>$query<br>";
     $result2 = mysqli_query($connect, $query);
 
     if (!$result2) {
-        echo "<p>La requête n'a pas pu aboutir :</p>".mysqli_error($connect);
+        echo "<p>La requête n'a pas pu aboutir.</p>";
     } else {
         echo "<p>L'élève $nom $prenom a été ajouté.</p>";
     }
