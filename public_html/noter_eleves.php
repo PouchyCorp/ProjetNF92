@@ -2,26 +2,26 @@
 include("connexion.php");
 
 $idseance = $_POST['idseance'];
-$query1 = "SELECT * FROM inscription WHERE idseance='$idseance'";
-$result1 = mysqli_query($connect, $query1);
+$requete_inscriptions = "SELECT * FROM inscription WHERE idseance='$idseance'";
+$resultat_inscriptions = mysqli_query($connect, $requete_inscriptions);
 
-if (!$result1) {
+if (!$resultat_inscriptions) {
     echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
 
-while ($row1 = mysqli_fetch_array($result1, MYSQLI_NUM)) {
-    $ideleve = $row1[1];
-    $name = "note_$ideleve";
+while ($inscription = mysqli_fetch_array($resultat_inscriptions, MYSQLI_NUM)) {
+    $ideleve = $inscription[1];
+    $champ_note = "note_$ideleve";
 
-    if (isset($_POST[$name]) && $_POST[$name] !== '') {
-        $note = $_POST[$name];
+    if (isset($_POST[$champ_note]) && $_POST[$champ_note] !== '') {
+        $note = $_POST[$champ_note];
 
         if ($note >= 0 && $note <= 40) {
-            $query2 = "UPDATE inscription SET note=$note WHERE ideleve='$ideleve' AND idseance='$idseance'";
-            $result2 = mysqli_query($connect, $query2);
+            $requete_mise_a_jour_note = "UPDATE inscription SET note=$note WHERE ideleve='$ideleve' AND idseance='$idseance'";
+            $resultat_mise_a_jour_note = mysqli_query($connect, $requete_mise_a_jour_note);
 
-            if (!$result2) {
+            if (!$resultat_mise_a_jour_note) {
                 echo "<p>La requête n'a pas pu aboutir.</p>";
             }
         } else {

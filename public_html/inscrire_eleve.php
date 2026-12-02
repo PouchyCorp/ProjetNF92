@@ -9,36 +9,36 @@ if (empty($idseance) || empty($ideleve)) {
     exit;
 }
 
-$query1 = "SELECT * FROM seances WHERE idseance='$idseance'";
-$result1 = mysqli_query($connect, $query1);
-$row1 = mysqli_fetch_array($result1, MYSQLI_NUM);
+$requete_seance = "SELECT * FROM seances WHERE idseance='$idseance'";
+$resultat_seance = mysqli_query($connect, $requete_seance);
+$seance = mysqli_fetch_array($resultat_seance, MYSQLI_NUM);
 
 date_default_timezone_set('Europe/Paris');
 $date = date("Y-m-d");
 
-if ($row1[1] < $date) {
+if ($seance[1] < $date) {
     echo "<p>La séance est passée.</p>";
     exit;
 }
 
-$query2 = "SELECT * FROM inscription WHERE idseance='$idseance'";
-$result2 = mysqli_query($connect, $query2);
+$requete_inscrits = "SELECT * FROM inscription WHERE idseance='$idseance'";
+$resultat_inscrits = mysqli_query($connect, $requete_inscrits);
 
-if (mysqli_num_rows($result2) >= $row1[2]) {
+if (mysqli_num_rows($resultat_inscrits) >= $seance[2]) {
     echo "<p>L'effectif maximum est atteint.</p>";
     exit;
 }
 
-$query3 = "SELECT * FROM inscription WHERE idseance='$idseance' AND ideleve='$ideleve'";
-$result3 = mysqli_query($connect, $query3);
+$requete_inscription_existante = "SELECT * FROM inscription WHERE idseance='$idseance' AND ideleve='$ideleve'";
+$resultat_inscription_existante = mysqli_query($connect, $requete_inscription_existante);
 
-if (mysqli_num_rows($result3) > 0) {
+if (mysqli_num_rows($resultat_inscription_existante) > 0) {
     echo "<p>Cet élève est déjà inscrit à cette séance.</p>";
 } else {
-    $query4 = "INSERT INTO inscription VALUES ('$idseance','$ideleve',-1)";
-    $result4 = mysqli_query($connect, $query4);
+    $requete_ajout_inscription = "INSERT INTO inscription VALUES ('$idseance','$ideleve',-1)";
+    $resultat_ajout_inscription = mysqli_query($connect, $requete_ajout_inscription);
 
-    if (!$result4) {
+    if (!$resultat_ajout_inscription) {
         echo "<p>La requête n'a pas pu aboutir.</p>";
     } else {
         echo "<p>L'inscription a été enregistrée.</p>";

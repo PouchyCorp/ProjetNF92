@@ -8,10 +8,10 @@ if (empty($ideleve)) {
     exit;
 }
 
-$query = "SELECT * FROM eleves WHERE ideleve='$ideleve'";
-$result = mysqli_query($connect, $query);
+$requete_eleve = "SELECT * FROM eleves WHERE ideleve='$ideleve'";
+$resultat_eleve = mysqli_query($connect, $requete_eleve);
 
-if (!$result) {
+if (!$resultat_eleve) {
     echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
@@ -20,13 +20,13 @@ echo "<h1>Informations de l'élève</h1>";
 echo "<table border='1'>";
 echo "<tr><th>ID</th><th>Nom</th><th>Prénom</th><th>Date de naissance</th><th>Date d'inscription</th></tr>";
 
-while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) { // afficher les informations de l'élève sélectionné dans le tableau (c'était laborieux)
+while ($eleve = mysqli_fetch_array($resultat_eleve, MYSQLI_NUM)) {
     echo "<tr>";
-    echo "<td>$row[0]</td>";
-    echo "<td>$row[1]</td>";
-    echo "<td>$row[2]</td>";
-    echo "<td>$row[3]</td>";
-    echo "<td>$row[4]</td>";
+    echo "<td>$eleve[0]</td>";
+    echo "<td>$eleve[1]</td>";
+    echo "<td>$eleve[2]</td>";
+    echo "<td>$eleve[3]</td>";
+    echo "<td>$eleve[4]</td>";
     echo "</tr>";
 }
 

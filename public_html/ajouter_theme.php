@@ -13,22 +13,22 @@ if (empty($nom) || empty($descriptif)) {
 }
 
 // Cherche un thème ayant déjà ce nom
-$verif = "SELECT * FROM themes WHERE nom='$nom'";
-$result = mysqli_query($connect, $verif);
+$requete_theme_existant = "SELECT * FROM themes WHERE nom='$nom'";
+$resultat_theme_existant = mysqli_query($connect, $requete_theme_existant);
 
-if (!$result) {
+if (!$resultat_theme_existant) {
     echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
 
-if (mysqli_num_rows($result) > 0) {
-    $row = mysqli_fetch_array($result, MYSQLI_NUM);
+if (mysqli_num_rows($resultat_theme_existant) > 0) {
+    $theme_existant = mysqli_fetch_array($resultat_theme_existant, MYSQLI_NUM);
 
-    if ($row[2] == 1) {
-        $query = "UPDATE themes SET supprime=0, descriptif='$descriptif' WHERE idtheme='$row[0]'";
-        $result2 = mysqli_query($connect, $query);
+    if ($theme_existant[2] == 1) {
+        $requete_reactivation_theme = "UPDATE themes SET supprime=0, descriptif='$descriptif' WHERE idtheme='$theme_existant[0]'";
+        $resultat_reactivation_theme = mysqli_query($connect, $requete_reactivation_theme);
 
-        if (!$result2) {
+        if (!$resultat_reactivation_theme) {
             echo "<p>La requête n'a pas pu aboutir.</p>";
         } else {
             echo "<p>Le thème a été réactivé.</p>";
@@ -37,10 +37,10 @@ if (mysqli_num_rows($result) > 0) {
         echo "<p>Ce thème existe déjà et est actif.</p>";
     }
 } else {
-    $query = "INSERT INTO themes VALUES (NULL,'$nom',0,'$descriptif')";
-    $result2 = mysqli_query($connect, $query);
+    $requete_ajout_theme = "INSERT INTO themes VALUES (NULL,'$nom',0,'$descriptif')";
+    $resultat_ajout_theme = mysqli_query($connect, $requete_ajout_theme);
 
-    if (!$result2) {
+    if (!$resultat_ajout_theme) {
         echo "<p>La requête n'a pas pu aboutir.</p>";
     } else {
         echo "<p>Le thème a été ajouté.</p>";

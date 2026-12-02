@@ -28,15 +28,15 @@ if ($datenais > $date) {
 }
 
 // Vérification du même nom et prénom
-$verif = "SELECT * FROM eleves WHERE nom='$nom' AND prenom='$prenom'";
-$result1 = mysqli_query($connect, $verif);
+$requete_eleve_existant = "SELECT * FROM eleves WHERE nom='$nom' AND prenom='$prenom'";
+$resultat_eleve_existant = mysqli_query($connect, $requete_eleve_existant);
 
-if (!$result1) {
+if (!$resultat_eleve_existant) {
     echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
 
-if (mysqli_num_rows($result1) > 0) {
+if (mysqli_num_rows($resultat_eleve_existant) > 0) {
     echo "<p>Un élève porte déjà le même nom et prénom. Confirmez-vous l'ajout ?</p>";
     echo "<table border='1'>";
     echo "<tr><th>Nom</th><th>Prénom</th><th>Date de naissance</th></tr>";
@@ -49,10 +49,10 @@ if (mysqli_num_rows($result1) > 0) {
     echo "<input type='submit' value='Valider'>";
     echo "</form>";
 } else {
-    $query = "INSERT INTO eleves VALUES (NULL,'$nom','$prenom','$datenais','$date')";
-    $result2 = mysqli_query($connect, $query);
+    $requete_ajout_eleve = "INSERT INTO eleves VALUES (NULL,'$nom','$prenom','$datenais','$date')";
+    $resultat_ajout_eleve = mysqli_query($connect, $requete_ajout_eleve);
 
-    if (!$result2) {
+    if (!$resultat_ajout_eleve) {
         echo "<p>La requête n'a pas pu aboutir.</p>";
     } else {
         echo "<p>L'élève $nom $prenom a été ajouté.</p>";

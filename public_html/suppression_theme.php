@@ -1,10 +1,10 @@
 <?php
 include("connexion.php");
 
-$query = "SELECT * FROM themes WHERE supprime=0 ORDER BY nom";
-$result = mysqli_query($connect, $query);
+$requete_themes_actifs = "SELECT * FROM themes WHERE supprime=0 ORDER BY nom";
+$resultat_themes_actifs = mysqli_query($connect, $requete_themes_actifs);
 
-if (!$result) {
+if (!$resultat_themes_actifs) {
     echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
@@ -13,8 +13,8 @@ echo "<h1>Supprimer un thème</h1>";
 echo "<form method='post' action='supprimer_theme.php'>";
 echo "<select name='idtheme' size='5'>";
 
-while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) {
-    echo "<option value='$row[0]'>$row[1]</option>";
+while ($theme_actif = mysqli_fetch_array($resultat_themes_actifs, MYSQLI_NUM)) {
+    echo "<option value='$theme_actif[0]'>$theme_actif[1]</option>";
 }
 
 echo "</select>";

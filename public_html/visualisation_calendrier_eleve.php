@@ -1,15 +1,15 @@
 <?php
 include("connexion.php");
 
-$query = "SELECT * FROM eleves ORDER BY nom";
-$result = mysqli_query($connect, $query);
+$requete_eleves = "SELECT * FROM eleves ORDER BY nom";
+$resultat_eleves = mysqli_query($connect, $requete_eleves);
 
 echo "<h1>Calendrier d'un élève</h1>";
 echo "<form method='post' action='visualiser_calendrier_eleve.php'>";
-echo "<select name='ideleve' size='5'>";
+echo "<select name='ideleve' required>";
 
-while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) {
-    echo "<option value='$row[0]'>$row[1] $row[2]</option>";
+while ($eleve = mysqli_fetch_array($resultat_eleves, MYSQLI_NUM)) {
+    echo "<option value='$eleve[0]'>$eleve[1] $eleve[2]</option>";
 }
 
 echo "</select>";

@@ -27,7 +27,7 @@
 
     echo "<FORM METHOD='POST' ACTION='inscrire_eleve.php' >";
     echo "<label for='choixseance'>Choix du thème et de la date :</label><br>";
-    echo "<select name='choixseance' id='choixseance' size='5'>";
+    echo "<select name='choixseance' id='choixseance' required>";
     while ($row1 = mysqli_fetch_array($result1, MYSQLI_NUM)) {
       echo "<option value=$row1[0]>$row1[5] : $row1[1]</option>";
     }
@@ -39,7 +39,7 @@
     $result2 = mysqli_query($connect, $query2);
 
     echo "<label for='choixeleve'>Choix de l'élève à inscrire : </label><br>";
-    echo "<select name='choixeleve' id='choixeleve' size='5'>";
+    echo "<select name='choixeleve' id='choixeleve' required>";
     while ($row = mysqli_fetch_array($result2, MYSQLI_NUM)) {
           echo "<option value=$row[0]>$row[1] $row[2], né(e) le $row[3]</option>";
          }

@@ -29,7 +29,7 @@
 
     echo "<FORM METHOD='POST' ACTION='valider_seance.php' >";
     echo "<label for='choixseancefaite'> Veuillez sélectionner une séance :</label><br>";
-    echo "<select name='choixseancefaite' id='choixseancefaite' size='5'>";
+    echo "<select name='choixseancefaite' id='choixseancefaite' required>";
     while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) {
       echo "<option value=$row[0]>$row[5] : $row[1]</option>";
     }

@@ -1,12 +1,12 @@
 <?php
 include("connexion.php");
 
-$query = "SELECT * FROM themes WHERE supprime=0";
-$result = mysqli_query($connect, $query);
+$requete_themes = "SELECT * FROM themes WHERE supprime=0";
+$resultat_themes = mysqli_query($connect, $requete_themes);
 
 echo "<h1>Création d'une nouvelle séance</h1>";
 
-if (!$result) {
+if (!$resultat_themes) {
     echo "<p>La requête n'a pas pu aboutir.</p>";
     exit;
 }
@@ -15,8 +15,8 @@ echo "<form method='post' action='ajouter_seance.php'>";
 echo "<label>Thème :</label><br>";
 echo "<select name='menuChoixTheme' size='4'>";
 
-while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) {
-    echo "<option value='$row[0]'>$row[1]</option>";
+while ($theme = mysqli_fetch_array($resultat_themes, MYSQLI_NUM)) {
+    echo "<option value='$theme[0]'>$theme[1]</option>";
 }
 
 echo "</select><br><br>";

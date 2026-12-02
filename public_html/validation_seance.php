@@ -4,18 +4,18 @@ include("connexion.php");
 date_default_timezone_set('Europe/Paris');
 $today = date("Y-m-d");
 
-$query = "SELECT * FROM seances INNER JOIN themes
+$requete_seances_passées = "SELECT * FROM seances INNER JOIN themes
           ON seances.idtheme=themes.idtheme
           WHERE seances.DateSeance<'$today'
           ORDER BY seances.DateSeance";
-$result = mysqli_query($connect, $query);
+$resultat_seances_passées = mysqli_query($connect, $requete_seances_passées);
 
 echo "<h1>Valider une séance</h1>";
 echo "<form method='post' action='valider_seance.php'>";
-echo "<select name='choixseancefaite' size='5'>";
+echo "<select name='choixseancefaite' required>";
 
-while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) {
-    echo "<option value='$row[0]'>$row[8] - $row[1]</option>";
+while ($seance_passée = mysqli_fetch_array($resultat_seances_passées, MYSQLI_NUM)) {
+    echo "<option value='$seance_passée[0]'>$seance_passée[8] - $seance_passée[1]</option>";
 }
 
 echo "</select>";

@@ -11,10 +11,10 @@ $datenais = $_POST['datenais'];
 $nom = mysqli_real_escape_string($connect, $nom);
 $prenom = mysqli_real_escape_string($connect, $prenom);
 
-$query = "INSERT INTO eleves VALUES (NULL,'$nom','$prenom','$datenais','$date')";
-$result = mysqli_query($connect, $query);
+$requete_ajout_eleve = "INSERT INTO eleves VALUES (NULL,'$nom','$prenom','$datenais','$date')";
+$resultat_ajout_eleve = mysqli_query($connect, $requete_ajout_eleve);
 
-if (!$result) {
+if (!$resultat_ajout_eleve) {
     echo "<p>La requête n'a pas pu aboutir.</p>";
 } else {
     echo "<p>L'élève $nom $prenom né(e) le $datenais a été ajouté.</p>";
